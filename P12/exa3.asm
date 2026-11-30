@@ -2,6 +2,21 @@ section .text
 
 global str_cnt_chr
 global shr_s
+global notBit32b
+
+
+notBit32b:
+        push ebp
+        mov ebp,esp
+        mov eax, [ebp+8]
+        mov ecx, [ebp+12]
+
+        mov edx,1
+        shl edx,cl
+        xor eax,edx
+
+        pop ebp
+        ret
 
 
 str_cnt_chr:
